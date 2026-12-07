@@ -1,0 +1,18 @@
+---
+description: Banco — schema Supabase, pgvector, índice HNSW e RLS
+globs: supabase/**/*.sql,src/server/repositories/**/*.ts
+alwaysApply: false
+---
+
+# Banco de dados
+
+- PostgreSQL no Supabase com `vector`. Tabela `documents` (`id`, `content`, `metadata jsonb`, `content_hash`, `embedding vector(1536)`).
+- Índice HNSW com `vector_cosine_ops`. Busca em `match_documents`.
+- RLS ligado. Sem policy para `anon` e `authenticated`. Acesso pelo `service_role` no servidor.
+- `chat_logs` guarda a pergunta redactada, o idioma e os arquivos-fonte. Sem IP e sem user-agent.
+- Mudou a dimensão do embedding: nova migração. Não altere 1536 no código sem isso.
+
+```sql
+-- BOM: nega a chave anônima por padrão
+alter table public.documents enable row level security;
+```

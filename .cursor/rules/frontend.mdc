@@ -1,0 +1,19 @@
+---
+description: Front-end da landing — layout, acessibilidade, i18n e chat
+globs: src/components/**/*.tsx,src/app/**/*.tsx,src/i18n/**/*.ts
+alwaysApply: false
+---
+
+# Front-end
+
+- Next.js App Router, React, TypeScript e Tailwind. PT em `/`, EN em `/en`.
+- Textos biográficos vêm de `content/knowledge/`, não de cópia solta no componente.
+- Um `h1` com o nome. Botões e links com nome acessível. Contraste AA. `prefers-reduced-motion`.
+- Modo claro e escuro por classe `dark` no `<html>`, sem flash (script antes da pintura).
+- Sem barras de nível de skill. Sem animação pesada.
+- O chat mostra a resposta em streaming e as fontes como chips. Não invente métricas.
+
+```tsx
+// BOM: dado que veio do modelo da base
+<p>{model.lede}</p>
+```

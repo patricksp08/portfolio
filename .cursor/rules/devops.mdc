@@ -1,0 +1,18 @@
+---
+description: DevOps — GitHub Actions, Vercel, variáveis de ambiente e Terraform
+globs: .github/**/*.yml,infra/**/*,vercel.json,.env.example
+alwaysApply: false
+---
+
+# DevOps
+
+- CI: lint, typecheck, Vitest e Playwright em todo push e pull request.
+- `npm run eval` e `npm run ingest` rodam no CI só quando os secrets existem. Abaixo da nota mínima, o job falha.
+- Secrets: `ANTHROPIC_API_KEY`, `EMBEDDINGS_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. Nunca no cliente nem no git.
+- Deploy alvo: Vercel. O domínio real está `TODO: [PREENCHER]`. Terraform em `infra/` não cria DNS enquanto `domain` estiver vazio.
+- Commits pequenos, por etapa, sem `--no-verify`.
+
+```bash
+# BOM: conferir formatação do Terraform sem aplicar
+terraform fmt -check -recursive infra
+```

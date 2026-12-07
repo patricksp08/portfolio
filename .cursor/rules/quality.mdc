@@ -1,0 +1,18 @@
+---
+description: Qualidade — testes, lint e avaliação de fidelidade do RAG
+globs: "**/*.test.ts,e2e/**/*.ts,vitest.config.ts,playwright.config.ts"
+alwaysApply: false
+---
+
+# Qualidade
+
+- Vitest para funções puras: chunk, hash, guardrail, rate limit, modelo da página.
+- Playwright cobre a página e o chat (pergunta sugerida, texto e chip de fonte).
+- A base não pode conter salário, pretensão, diversidade nem nome de cliente.
+- `evals/perguntas.json` tem de 15 a 20 perguntas, inclusive "não sei".
+- `npm run eval` usa o Claude como juiz. O CI falha se a média ficar abaixo de `RAG_EVAL_MIN_SCORE` (padrão 4).
+
+```ts
+// BOM: o teste lê o markdown real, não um fato duplicado
+expect(raw).toContain("cerca de 4,5 anos");
+```

@@ -1,3 +1,27 @@
+# Agentes deste repositório
+
+Portfólio de Patrick Almeida. A fonte única de fatos é `content/knowledge/`. Se um fato não estiver lá, use o placeholder visível `TODO: [PREENCHER]`. Não invente salário, regime de contratação, dados de diversidade, nomes de clientes nem informação sigilosa.
+
+O orquestrador divide o pedido, marca urgência e dificuldade e escolhe o modelo. A decisão fica em `docs/decisions/`.
+
+| Dificuldade | Exemplos                                        | Modelo              |
+| ----------- | ----------------------------------------------- | ------------------- |
+| Baixa       | Texto, estilo, documentação, ajuste de cópia    | Menor e mais barato |
+| Média       | Componentes, testes, CI, Terraform de apoio     | Intermediário       |
+| Alta        | Arquitetura, RAG, schema, segurança, guardrails | Mais forte          |
+
+| Agente         | Regra                             | Escopo                            |
+| -------------- | --------------------------------- | --------------------------------- |
+| Orquestrador   | `.cursor/rules/orchestrator.mdc`  | Todo pedido                       |
+| Front-end      | `.cursor/rules/frontend.mdc`      | Página, acessibilidade, i18n      |
+| Back-end / RAG | `.cursor/rules/backend-rag.mdc`   | Ingestão, busca, `/api/chat`      |
+| Banco de dados | `.cursor/rules/database.mdc`      | Supabase, pgvector, RLS           |
+| DevOps         | `.cursor/rules/devops.mdc`        | GitHub Actions, Vercel, Terraform |
+| Documentação   | `.cursor/rules/documentation.mdc` | README, `docs/`, changelog        |
+| Qualidade      | `.cursor/rules/quality.mdc`       | Lint, Vitest, Playwright, evals   |
+
+Camadas do servidor: `src/app/api` (rotas) → `src/server/rag` (serviços) → `src/server/repositories` (Supabase).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

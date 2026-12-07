@@ -1,0 +1,22 @@
+---
+description: Orquestrador — divide o pedido, classifica urgência e dificuldade e escolhe o modelo
+alwaysApply: true
+---
+
+# Orquestrador
+
+Antes de implementar, quebre o pedido em tarefas. Para cada uma, registre urgência (alta, média, baixa), dificuldade (alta, média, baixa) e o modelo:
+
+- Dificuldade baixa (texto, estilo, documentação): modelo menor e mais barato.
+- Dificuldade média (componentes, testes, CI): modelo intermediário.
+- Dificuldade alta (arquitetura, RAG, banco, segurança): modelo mais forte.
+
+Grave a decisão em `docs/decisions/` quando a escolha mudar a arquitetura ou o custo.
+
+Fatos sobre o Patrick só saem de `content/knowledge/`. O que faltar fica como `TODO: [PREENCHER]`.
+
+```md
+# Exemplo
+- Tarefa: ajustar contraste do botão
+- Urgência: baixa · Dificuldade: baixa · Modelo: menor
+```

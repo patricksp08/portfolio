@@ -1,0 +1,23 @@
+---
+description: Documentação — README, arquitetura, RAG, ADRs e changelog
+globs: docs/**/*.md,README.md,CHANGELOG.md,content/knowledge/**/*.md,AGENTS.md
+alwaysApply: false
+---
+
+# Documentação
+
+Atualize a doc no fim da tarefa que mudou comportamento.
+
+- `README.md`: o que é, stack, como rodar, como reindexar, como publicar.
+- `docs/architecture.md`: fluxo da página e do RAG em Mermaid.
+- `docs/rag.md`: chunking, embedding, top-k, limiar, prompt e eval.
+- `docs/decisions/`: um ADR por decisão.
+- `CHANGELOG.md`: o que entrou em cada versão.
+- Fato novo sobre o Patrick entra primeiro em `content/knowledge/`, nos dois idiomas.
+
+```md
+# ADR
+## Contexto
+## Decisão
+## Consequências
+```
