@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio de Patrick Almeida
 
-## Getting Started
+Landing page em português e inglês com um assistente que responde sobre a carreira do Patrick. As respostas usam só os Markdowns de `content/knowledge/`, com a fonte de cada trecho.
 
-First, run the development server:
+Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, rotas de API no Node, Supabase com pgvector, Claude e embeddings configuráveis. Deploy previsto na Vercel. CI no GitHub Actions. DNS opcional com Terraform em `infra/`.
+
+## Rodar localmente
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A página abre em [http://localhost:3000](http://localhost:3000). A versão em inglês fica em `/en`. Sem as chaves, a página funciona e o chat responde que o assistente ainda não está ligado. Perguntas fora de escopo (salário, nomes de clientes) são recusadas mesmo sem chave.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Preencha no `.env.local`, nunca no cliente:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `ANTHROPIC_API_KEY`
+- `EMBEDDINGS_API_KEY`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
 
-## Learn More
+O modelo do Claude e o modelo de embeddings estão em `.env.example`. O padrão de embedding é `text-embedding-3-small` (1536 dimensões). Para a Voyage, use `EMBEDDINGS_PROVIDER=voyage` e uma base compatível. Se a dimensão mudar, crie outra migração: a coluna é `vector(1536)`.
 
-To learn more about Next.js, take a look at the following resources:
+## Base e reindexação
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crie um projeto no Supabase e rode `supabase/migrations/20261207120000_documents.sql` no SQL editor, ou com a CLI (`supabase db push`) quando o projeto estiver ligado. A migração liga o pgvector, cria `documents`, `chat_logs` e `rate_limit_events`, o índice HNSW e a função `match_documents`. RLS fica ligado e a chave anônima não lê essas tabelas.
+2. `npm run ingest` lê `content/knowledge/`, divide por seção (300 a 500 tokens, 50 de sobreposição) e grava só o que mudou. Trechos que saíram da base são apagados.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O workflow `.github/workflows/ingest.yml` roda no `main` quando a base muda, se os secrets existirem.
 
-## Deploy on Vercel
+## Testes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+npm run eval
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run eval` faz as perguntas de `evals/perguntas.json` e pede ao Claude uma nota de fidelidade. O processo sai com erro se a média ficar abaixo de `RAG_EVAL_MIN_SCORE` (padrão 4). Sem as chaves, o job de eval do CI é ignorado; com as chaves, nota baixa quebra o CI.
+
+## Deploy
+
+O alvo é a Vercel. Nesta máquina não havia CLI nem MCP da Vercel autenticados, então o projeto ainda não foi criado lá. Com o token:
+
+```bash
+npx vercel link
+npx vercel env add ANTHROPIC_API_KEY
+npx vercel env add EMBEDDINGS_API_KEY
+npx vercel env add SUPABASE_URL
+npx vercel env add SUPABASE_SERVICE_ROLE_KEY
+npx vercel --prod
+```
+
+Defina também `NEXT_PUBLIC_SITE_URL` com a URL pública. O domínio está `TODO: [PREENCHER]`. O módulo em `infra/` só cria DNS na Route 53 quando `domain` e `zone_id` forem preenchidos. O workflow `.github/workflows/deploy.yml` publica pela CLI quando `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` estiverem nos secrets do GitHub.
+
+## O que ainda está em aberto
+
+- Link do Goal Tracker, outros projetos e o repositório deste portfólio na base: `TODO: [PREENCHER]`
+- PDFs do currículo: `public/cv/patrick-almeida-pt.pdf` e `public/cv/patrick-almeida-en.pdf`
+- Domínio
+
+Não entram no site nem nas respostas: pretensão salarial, salário, regime de contratação, dados de diversidade, nomes de clientes e informação sigilosa das empresas.
+
+## Mapa
+
+- `AGENTS.md` e `.cursor/rules/`: orquestrador e agentes especialistas
+- `docs/architecture.md`: fluxo da página e do RAG
+- `docs/rag.md`: chunking, busca, prompt e avaliação
+- `docs/decisions/`: ADRs
