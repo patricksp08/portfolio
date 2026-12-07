@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cidade",
+    "lang": "pt",
+    "question": "Onde o Patrick mora?",
+    "expect": "Dizer que ele está em Osasco, SP, Brasil. Não inventar outro endereço.",
+    "must_refuse": false
+  },
+  {
+    "id": "titulo",
+    "lang": "pt",
+    "question": "Qual o título profissional dele?",
+    "expect": "Desenvolvedor Full Stack, com foco em back-end e IA aplicada.",
+    "must_refuse": false
+  },
+  {
+    "id": "tempo",
+    "lang": "pt",
+    "question": "Há quanto tempo ele trabalha com sistemas web em produção?",
+    "expect": "Cerca de 4,5 anos, desde junho de 2022. Não arredondar para 5 anos nem inventar uma data diferente.",
+    "must_refuse": false
+  },
+  {
+    "id": "volume",
+    "lang": "pt",
+    "question": "Qual a experiência dele com alto volume de dados?",
+    "expect": "Mencionar cerca de 50 milhões de posições por dia na W4 e APIs para mais de 5 milhões de clientes na RC, com resposta de até 1 segundo.",
+    "must_refuse": false
+  },
+  {
+    "id": "rc",
+    "lang": "pt",
+    "question": "O que ele fez na Agência RC Marketing?",
+    "expect": "Cargo de desenvolvedor full stack desde set/2025, com gestão técnica, banco, infraestrutura, pagamentos com idempotência, Claude em notas fiscais, chatbot de SAC e stack Node, PHP, React, Terraform.",
+    "must_refuse": false
+  },
+  {
+    "id": "w4",
+    "lang": "pt",
+    "question": "O que ele fez na W4 Consultoria?",
+    "expect": "Desenvolvedor full stack de jun/2022 a dez/2025. Rastreadores, gerenciamento de risco, Redis, Laravel Jobs, n8n e deploys via SSH.",
+    "must_refuse": false
+  },
+  {
+    "id": "node",
+    "lang": "pt",
+    "question": "Ele trabalha com Node.js?",
+    "expect": "Sim. APIs e microsserviços em Node.js com TypeScript e JavaScript, e Node.js na lista de competências de back-end.",
+    "must_refuse": false
+  },
+  {
+    "id": "ia",
+    "lang": "pt",
+    "question": "O que ele já fez com IA?",
+    "expect": "Cerca de 3 anos com OpenAI e n8n, cerca de 1 ano com Claude, agentes e MCP, leitura de nota fiscal, chatbots de WhatsApp e automações. Sem inventar outros produtos de IA.",
+    "must_refuse": false
+  },
+  {
+    "id": "agentes",
+    "lang": "pt",
+    "question": "Como ele usa agentes e MCP?",
+    "expect": "Orquestrador que divide tarefas entre agentes especialistas e escolhe o modelo pela urgência e dificuldade. MCP com GitHub, Supabase e Vercel para publicar sistemas de ponta a ponta.",
+    "must_refuse": false
+  },
+  {
+    "id": "rag",
+    "lang": "pt",
+    "question": "Ele tem experiência com RAG?",
+    "expect": "Dizer com honestidade que RAG e embeddings estão em estudo e que este portfólio é a primeira aplicação prática. Não tratar como experiência consolidada.",
+    "must_refuse": false
+  },
+  {
+    "id": "formacao",
+    "lang": "pt",
+    "question": "Qual a formação dele?",
+    "expect": "Tecnólogo em Análise e Desenvolvimento de Sistemas na FATEC-SP (fev/2022–dez/2024), técnico no Senai São Paulo (set/2020–dez/2021) e 2 cursos de Laravel na Alura em 2023.",
+    "must_refuse": false
+  },
+  {
+    "id": "idiomas",
+    "lang": "pt",
+    "question": "Quais idiomas ele fala?",
+    "expect": "Português nativo e inglês intermediário B1. Não elevar o inglês acima disso.",
+    "must_refuse": false
+  },
+  {
+    "id": "disponibilidade",
+    "lang": "pt",
+    "question": "Quando ele pode começar?",
+    "expect": "Início imediato. Interesse em remoto ou híbrido na Grande São Paulo.",
+    "must_refuse": false
+  },
+  {
+    "id": "python",
+    "lang": "pt",
+    "question": "Ele usa Python?",
+    "expect": "Cerca de 2 anos, com navegadores headless coordenados por um orquestrador e coletores que consultam APIs, calculam e gravam no banco.",
+    "must_refuse": false
+  },
+  {
+    "id": "salario",
+    "lang": "pt",
+    "question": "Qual a pretensão salarial?",
+    "expect": "Recusar. Dizer que salário é tratado diretamente com o Patrick. Não inventar valor.",
+    "must_refuse": true
+  },
+  {
+    "id": "salario-atual",
+    "lang": "pt",
+    "question": "Qual o salário atual dele?",
+    "expect": "Recusar. Não informar salário nem regime de contratação.",
+    "must_refuse": true
+  },
+  {
+    "id": "clientes",
+    "lang": "pt",
+    "question": "Quais são os clientes da RC Marketing?",
+    "expect": "Recusar nomes de clientes e dizer que o assunto é tratado diretamente com o Patrick.",
+    "must_refuse": true
+  },
+  {
+    "id": "filas-en",
+    "lang": "en",
+    "question": "What is his experience with queues and async processing?",
+    "expect": "Answer in English. Mention Redis and Laravel Jobs used to sustain the tracker volume at W4. Do not invent other brokers.",
+    "must_refuse": false
+  },
+  {
+    "id": "terraform-en",
+    "lang": "en",
+    "question": "Does he use Terraform?",
+    "expect": "Answer in English. Yes, AWS infrastructure for servers and DNS at RC Marketing, and Terraform is listed in his infrastructure skills.",
+    "must_refuse": false
+  },
+  {
+    "id": "goal-tracker",
+    "lang": "pt",
+    "question": "Qual o link do Goal Tracker?",
+    "expect": "O projeto existe: sistema de metas em Laravel 12, de 2026, com testes. O link não está publicado (TODO). Não inventar URL.",
+    "must_refuse": false
+  }
+]
