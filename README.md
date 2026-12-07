@@ -60,7 +60,7 @@ Defina também `NEXT_PUBLIC_SITE_URL` com a URL pública. O domínio está `TODO
 
 ## O que ainda está em aberto
 
-- Link do Goal Tracker, outros projetos e o repositório deste portfólio na base: `TODO: [PREENCHER]`
+- Link do Goal Tracker e outros projetos: `TODO: [PREENCHER]`
 - PDFs do currículo: `public/cv/patrick-almeida-pt.pdf` e `public/cv/patrick-almeida-en.pdf`
 - Domínio
 

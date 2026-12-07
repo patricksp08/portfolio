@@ -7,4 +7,4 @@
 - Migração Supabase com pgvector, HNSW, RLS e `match_documents`.
 - Vitest, Playwright, eval de fidelidade e GitHub Actions.
 - Terraform de DNS desligado até o domínio existir.
-- Placeholders visíveis: currículo em PDF, link do Goal Tracker, outros projetos, repositório na base e domínio.
+- Placeholders visíveis: currículo em PDF, link do Goal Tracker, outros projetos e domínio. O repositório deste portfólio é https://github.com/patricksp08/portfolio.

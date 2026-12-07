@@ -210,6 +210,19 @@ function Projects({
                     </li>
                   );
                 }
+                const url = /https:\/\/\S+/.exec(bullet);
+                if (url) {
+                  return (
+                    <li key={bullet}>
+                      <a
+                        href={url[0]}
+                        className="text-accent underline decoration-1 underline-offset-4"
+                      >
+                        {bullet}
+                      </a>
+                    </li>
+                  );
+                }
                 return (
                   <li key={bullet} className={isPlaceholder(bullet) ? "placeholder" : undefined}>
                     {bullet}

@@ -16,7 +16,7 @@ tags: [projetos]
 
 - Next.js + RAG with Claude and pgvector, built with agents and MCP.
 - Architecture documentation: docs/architecture.md
-- Repository: TODO: [PREENCHER]
+- Repository: https://github.com/patricksp08/portfolio
 
 ## Other projects
 
